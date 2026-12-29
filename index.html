@@ -230,5 +230,8 @@ adb shell am kill-all`;
     });
   }
 </script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
 </body>
 </html>
