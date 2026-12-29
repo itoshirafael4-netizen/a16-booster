@@ -1,0 +1,9 @@
+{
+  "name": "A16 AI Booster Pro",
+  "short_name": "A16 Booster",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#00f0ff",
+  "icons": []
+}
