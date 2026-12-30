@@ -21,11 +21,14 @@
       --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-  background:
-    linear-gradient(180deg, rgba(7, 11, 20, 0.84), rgba(7, 11, 20, 0.92)),
-    url("./bg.png") center / cover fixed no-repeat;
-}
+      body {
+    background:
+      linear-gradient(180deg, rgba(7, 11, 20, 0.84), rgba(7, 11, 20, 0.92)),
+      url("./bg.png") center / cover fixed no-repeat;
+    color: var(--text);
+    padding: 14px;
+    min-height: 100vh;
+  }
   </style>
 </head>
 <body>
@@ -210,9 +213,9 @@ adb shell am kill-all`;
       setTimeout(() => t.style.display = 'none', 2200);
     });
   }
-</script>
-if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
+</script>
 </body>
 </html>
