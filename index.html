@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0a0e17" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
-  <style> 
+  <style>
     :root {
       --bg: #070b14;
       --card: #111827;
@@ -21,81 +21,101 @@
       --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-      body {
-    background:
-      linear-gradient(180deg, rgba(7, 11, 20, 0.84), rgba(7, 11, 20, 0.92)),
-      url("./bg.png") center / cover fixed no-repeat;
-    color: var(--text);
-    padding: 14px;
-    min-height: 100vh;
-  }
+    body {
+      background:
+        linear-gradient(180deg, rgba(7, 11, 20, 0.84), rgba(7, 11, 20, 0.92)),
+        url("./bg.png") center / cover fixed no-repeat;
+      color: var(--text);
+      padding: 14px;
+      min-height: 100vh;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #05080f; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    h1 { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .card { background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .stat-sub { font-size: 11px; color: var(--ok); margin-top: 2px; }
+    .section-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+    select, input { width: 100%; background: #0b1120; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px; }
+    select:focus { outline: none; border-color: var(--accent); }
+    .btn { width: 100%; padding: 13px; border: 0; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 12px; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #05080f; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-sec { background: #1f2937; color: var(--text); margin-top: 8px; }
+    .ai-box { background: rgba(124, 58, 237, 0.14); border: 1px solid rgba(124, 58, 237, 0.45); border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.5; }
+    .code-box { background: #05080f; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; word-break: break-all; color: #cbd5e1; margin-top: 8px; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag-ok { background: rgba(16, 185, 129, 0.2); color: var(--ok); }
+    .hidden { display: none; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: var(--accent); border: 1px solid var(--accent); padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; display: none; z-index: 50; }
   </style>
 </head>
 <body>
-
   <div class="header">
     <div>
       <div class="brand">
         <h1>A16 AI Booster</h1>
         <span class="badge">PRO</span>
       </div>
-      <div class="sub">Samsung Galaxy A16 4G • Helio G99 • 4GB/128GB</div>
+      <div class="sub">Samsung Galaxy A16 4G &bull; Helio G99 &bull; 4GB/128GB</div>
     </div>
     <div id="statusDot" style="width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);"></div>
   </div>
 
-  <!-- Telemetría del sistema -->
   <div class="grid">
     <div class="card" style="margin:0;">
-      <div class="stat-label">Batería</div>
+      <div class="stat-label">Bateria</div>
       <div class="stat-val" id="batLevel">--%</div>
       <div class="stat-sub" id="batState">Leyendo...</div>
     </div>
     <div class="card" style="margin:0;">
       <div class="stat-label">RAM / Perfil</div>
-      <div class="stat-val" id="ramInfo">4 GB</div>
+      <div class="stat-val" id="ramInfo">4 GB+</div>
       <div class="stat-sub" id="connInfo">Red activa</div>
     </div>
   </div>
 
-  <!-- Configurador con IA -->
   <div class="card">
     <div class="section-title">
-      <span>1. Análisis Inteligente (IA Local)</span>
-      <span class="badge" style="background:#1f2937;color:var(--accent);">ONLINE/OFFLINE</span>
+      <span>1. Analisis Inteligente (IA Local)</span>
+      <span class="tag" style="background:#1f2937;color:var(--accent);">ONLINE/OFFLINE</span>
     </div>
 
-    <label class="stat-label">Juego / Emulador a optimizar</label>
+    <label for="gameSelect">Juego / Emulador a optimizar</label>
     <select id="gameSelect">
       <option value="codm">Call of Duty: Mobile (Shooter competitivo)</option>
       <option value="arena">Arena Breakout (Alta carga RAM/GPU)</option>
       <option value="dolphin">Dolphin Emulator (NFS Most Wanted)</option>
       <option value="minecraft">Minecraft (Bedrock / Java)</option>
       <option value="ppsspp">PPSSPP / DuckStation (PES / Bloody Roar)</option>
-      <option value="other">Otro juego pesado</option>
+      <option value="otro">Otro juego pesado</option>
     </select>
 
-    <label class="stat-label">Prioridad de la IA</label>
+    <label for="modeSelect">Prioridad de la IA</label>
     <select id="modeSelect">
-      <option value="fps">Máximos FPS (Competitivo)</option>
-      <option value="balanced">Equilibrado (FPS estables + Temperatura controlada)</option>
-      <option value="battery">Ahorro extremo (Sesiones largas)</option>
+      <option value="fps">Maximos FPS (Competitivo)</option>
+      <option value="equilibrado">Equilibrado (FPS estables + Temperatura controlada)</option>
+      <option value="bateria">Ahorro extremo (Sesiones largas)</option>
     </select>
 
-    <label class="stat-label">¿Cómo sientes el teléfono ahora?</label>
+    <label for="tempSelect">Como sientes el telefono ahora?</label>
     <select id="tempSelect">
-      <option value="cool">Frío / Normal</option>
+      <option value="cool">Frio / Normal</option>
       <option value="warm">Tibio (ya llevas rato jugando)</option>
-      <option value="hot">Caliente / Con tirones (Throttling)</option>
+      <option value="hot">Caliente / Con tirones</option>
     </select>
 
-    <button class="btn btn-primary" onclick="runAI()">⚡ EJECUTAR DIAGNÓSTICO IA</button>
+    <button class="btn btn-primary" onclick="runAI()">EJECUTAR DIAGNOSTICO IA</button>
   </div>
 
-  <!-- Resultados de la IA -->
-  <div id="resultCard" class="card hidden">
+  <div class="card hidden" id="resultCard">
     <div class="section-title">
-      <span>2. Diagnóstico y Perfil Recomendado</span>
+      <span>2. Diagnostico y Perfil Recomendado</span>
       <span id="aiScore" class="tag tag-ok">SCORE: --</span>
     </div>
     <div class="ai-box" id="aiSummary"></div>
@@ -104,118 +124,113 @@
       <span>3. Script ADB / Shizuku (Copiar y Pegar)</span>
     </div>
     <div class="code-box" id="adbCode"></div>
-    <button class="btn btn-sec" onclick="copyCode('adbCode')">📋 COPIAR COMANDOS ADB / SHIZUKU</button>
-    <button class="btn btn-sec" onclick="copyCode('resetCode')">↩️ COPIAR COMANDO PARA RESTAURAR PANTALLA</button>
+    <button class="btn btn-sec" onclick="copyCode('adbCode')">COPIAR COMANDOS ADB / SHIZUKU</button>
+    <button class="btn btn-sec" onclick="copyCode('resetCode')">COPIAR COMANDO PARA RESTAURAR PANTALLA</button>
     <div id="resetCode" class="hidden">adb shell wm size reset && adb shell wm density reset && adb shell settings put global window_animation_scale 1 && adb shell settings put global transition_animation_scale 1 && adb shell settings put global animator_duration_scale 1</div>
   </div>
 
-  <div class="toast" id="toast">¡Copiado al portapapeles!</div>
+  <div class="toast" id="toast">Copiado al portapapeles!</div>
 
-<script>
-  // Lectura de batería real si el navegador lo soporta
-  if (navigator.getBattery) {
-    navigator.getBattery().then(b => {
-      const updateBat = () => {
-        document.getElementById('batLevel').innerText = Math.round(b.level * 100) + '%';
-        document.getElementById('batState').innerText = b.charging ? '⚡ Cargando (Evita jugar)' : 'Descargando • OK';
-        document.getElementById('batState').style.color = b.charging ? '#f59e0b' : '#10b981';
-      };
-      updateBat();
-      b.addEventListener('levelchange', updateBat);
-      b.addEventListener('chargingchange', updateBat);
-    });
-  } else {
-    document.getElementById('batLevel').innerText = 'OK';
-    document.getElementById('batState').innerText = 'Navegador listo';
-  }
-
-  // Lectura de memoria estimada del navegador
-  if (navigator.deviceMemory) {
-    document.getElementById('ramInfo').innerText = navigator.deviceMemory + ' GB+';
-  }
-
-  function runAI() {
-    const game = document.getElementById('gameSelect').value;
-    const mode = document.getElementById('modeSelect').value;
-    const temp = document.getElementById('tempSelect').value;
-
-    let res = '720x1560';
-    let density = '300';
-    let hz = '90';
-    let anim = '0';
-    let tips = [];
-    let score = 92;
-
-    // Lógica heurística de IA adaptada al Helio G99 y 4 GB de RAM del Galaxy A16
-    if (game === 'arena' || game === 'dolphin') {
-      res = '720x1560';
-      density = '300';
-      tips.push('Tu Galaxy A16 tiene GPU Mali-G57 MC2 y 4 GB de RAM: bajar la resolución a HD+ (720x1560) reduce la carga gráfica en casi un 50% y evita cierres inesperados.');
-      score = 96;
-    } else if (game === 'codm') {
-      res = mode === 'fps' ? '720x1560' : '1080x2340';
-      density = mode === 'fps' ? '300' : '450';
-      tips.push('Para COD Mobile usa gráficos en "Bajo" y cuadros por segundo al máximo. Cierra apps pesadas antes de entrar.');
-      score = 94;
-    } else if (game === 'minecraft' || game === 'ppsspp') {
-      res = mode === 'battery' ? '720x1560' : '1080x2340';
-      density = mode === 'battery' ? '300' : '450';
-      tips.push('En emuladores o Minecraft, desactivar animaciones del sistema libera RAM crítica para evitar tirones al cargar chunks o texturas.');
-      score = 90;
+  <script>
+    if (navigator.getBattery) {
+      navigator.getBattery().then((b) => {
+        const updateBat = () => {
+          document.getElementById("batLevel").innerText = Math.round(b.level * 100) + "%";
+          document.getElementById("batState").innerText = b.charging ? "Cargando (Evita jugar)" : "Descargando - OK";
+          document.getElementById("batState").style.color = b.charging ? "#f59e0b" : "#10b981";
+        };
+        updateBat();
+        b.addEventListener("levelchange", updateBat);
+        b.addEventListener("chargechange", updateBat);
+      });
     } else {
-      res = '720x1560';
-      density = '300';
-      tips.push('Perfil universal ligero activado para maximizar la fluidez de tus 4 GB de RAM.');
+      document.getElementById("batLevel").innerText = "OK";
+      document.getElementById("batState").innerText = "Navegador listo";
     }
 
-    if (temp === 'hot') {
-      hz = '60';
-      score -= 10;
-      tips.push('⚠️ Alerta térmica detectada: Se recomienda bajar la tasa de refresco a 60 Hz y quitar la funda mientras juegas para frenar el throttling del Helio G99.');
-    } else if (mode === 'battery') {
-      hz = '60';
-      tips.push('Modo ahorro activado: 60 Hz fijos para alargar la batería de 5000 mAh.');
-    } else {
-      hz = '90';
-      tips.push('Tasa de refresco en 90 Hz activada para máxima fluidez visual.');
+    if (navigator.deviceMemory) {
+      document.getElementById("ramInfo").innerText = navigator.deviceMemory + " GB+";
     }
 
-    const summary = `
-      <strong>Recomendación IA para tu A16:</strong><br>
-      • Resolución sugerida: <strong>${res}</strong> (DPI ${density})<br>
-      • Frecuencia de pantalla: <strong>${hz} Hz</strong><br>
-      • Animaciones del sistema: <strong>Desactivadas (0x)</strong><br><br>
-      ${tips.map(t => '• ' + t).join('<br>')}
-    `;
+    function runAI() {
+      const game = document.getElementById("gameSelect").value;
+      const mode = document.getElementById("modeSelect").value;
+      const temp = document.getElementById("tempSelect").value;
 
-    const adb = `# Optimización generada por A16 AI Booster
-adb shell wm size ${res}
-adb shell wm density ${density}
-adb shell settings put global window_animation_scale ${anim}
-adb shell settings put global transition_animation_scale ${anim}
-adb shell settings put global animator_duration_scale ${anim}
-adb shell settings put system peak_refresh_rate ${hz}.0
-adb shell settings put system min_refresh_rate 60.0
-# Limpiar procesos en segundo plano para liberar RAM
-adb shell am kill-all`;
+      let res = "720x1560";
+      let density = "300";
+      let hz = "90";
+      let anim = "0";
+      let score = 92;
+      const tips = [];
 
-    document.getElementById('aiScore').innerText = `EFICIENCIA: ${score}%`;
-    document.getElementById('aiSummary').innerHTML = summary;
-    document.getElementById('adbCode').innerText = adb;
-    document.getElementById('resultCard').classList.remove('hidden');
-  }
+      if (game === "arena" || game === "dolphin") {
+        res = "720x1560";
+        density = "300";
+        tips.push("Tu Galaxy A16 tiene GPU Mali-G57 MC2 y 4 GB de RAM: baja la resolucion a 720p para evitar caidas.");
+        score = 96;
+      } else if (game === "codm") {
+        res = mode === "fps" ? "720x1560" : "1080x2340";
+        density = mode === "fps" ? "300" : "450";
+        tips.push("Para COD Mobile usa graficos en Bajo y cuadros por segundo al maximo.");
+        score = 94;
+      } else if (game === "minecraft" || game === "ppsspp") {
+        res = mode === "bateria" ? "720x1560" : "1080x2340";
+        density = mode === "bateria" ? "300" : "450";
+        tips.push("En emuladores y Minecraft, desactiva animaciones del sistema para liberar RAM.");
+        score = 90;
+      } else {
+        tips.push("Perfil universal ligero activado para maximizar la fluidez de 4 GB de RAM.");
+      }
 
-  function copyCode(id) {
-    const text = document.getElementById(id).innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      const t = document.getElementById('toast');
-      t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2200);
-    });
-  }
-  if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js");
-}
-</script>
+      if (temp === "hot") {
+        hz = "60";
+        score -= 10;
+        tips.push("Alerta termica detectada: baja la tasa de refresco a 60 Hz.");
+      } else if (mode === "bateria") {
+        hz = "60";
+        tips.push("Modo ahorro activado: 60 Hz fijos para cuidar la bateria.");
+      } else {
+        tips.push("Tasa de refresco en 90 Hz activada para maxima fluidez visual.");
+      }
+
+      const summary =
+        "<strong>Recomendacion IA para tu A16:</strong><br>" +
+        "&bull; Resolucion sugerida: <strong>" + res + "</strong> (DPI " + density + ")<br>" +
+        "&bull; Frecuencia de pantalla: <strong>" + hz + " Hz</strong><br>" +
+        "&bull; Animaciones del sistema: <strong>Desactivadas (" + anim + "x)</strong><br><br>" +
+        tips.map((t) => "&bull; " + t).join("<br>");
+
+      const adb =
+        "# Optimizacion generada por A16 AI Booster\n" +
+        "adb shell wm size " + res + "\n" +
+        "adb shell wm density " + density + "\n" +
+        "adb shell settings put global window_animation_scale " + anim + "\n" +
+        "adb shell settings put global transition_animation_scale " + anim + "\n" +
+        "adb shell settings put global animator_duration_scale " + anim + "\n" +
+        "adb shell settings put system peak_refresh_rate " + hz + ".0\n" +
+        "adb shell settings put system min_refresh_rate 60.0\n" +
+        "# Limpiar procesos en segundo plano para liberar RAM\n" +
+        "adb shell am kill-all";
+
+      document.getElementById("aiScore").innerText = "EFICIENCIA: " + score + "%";
+      document.getElementById("aiSummary").innerHTML = summary;
+      document.getElementById("adbCode").innerText = adb;
+      document.getElementById("resultCard").classList.remove("hidden");
+    }
+
+    function copyCode(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => { t.style.display = "none"; }, 2200);
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
 </body>
 </html>
